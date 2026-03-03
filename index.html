@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双十一好物清单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #ff4400;
+            margin-bottom: 20px;
+        }
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .category-item {
+            background: #ff4400;
+            color: black;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .category-item:hover {
+            background: #e63900;
+        }
+        .subcategory-list {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .subcategory-item {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .subcategory-item:hover {
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>双十一好物清单</h1>
+        <div class="category-list" id="categoryList">
+            <div class="category-item" data-type="makeup">彩妆类</div>
+            <div class="category-item" data-type="food">食品类</div>
+            <div class="category-item" data-type="daily">生活用品类</div>
+            <div class="category-item" data-type="skincare">护肤类</div>
+            <div class="category-item" data-type="snacks">零食类</div>
+        </div>
+        <div class="subcategory-list" id="subcategoryList"></div>
+    </div>
+
+    <script>
+        // 定义分类数据
+        const categories = {
+            makeup: {
+                name: "彩妆类",
+                subcategories: [
+                    { name: "卡姿兰xxx口红",url:"https://e.tb.cn/h.i1iaW40kO8GbC7W?tk=HIIrUsDHgkv CZ009"  },
+                    {name:"MACxx口红",url:"https://e.tb.cn/h.iY65zohyoc6AY3V?tk=2pQ9UsDxVTn HU59" },
+                    {name:"MACxx口红",url:"https://e.tb.cn/h.iY65zohyoc6AY3V?tk=2pQ9UsDxVTn HU59" },
+ 
+                    { name: "卡姿兰xx粉底液", url:"https://e.tb.cn/h.iYDLbZnYICfejX9?tk=cJTuUsx2vfM CZ356 " },
+                    { name: "彩棠xx粉底液", url: "https://e.tb.cn/h.i1i8dAj2rpUYAvs?tk=1uimUsxWDTO HU071" },
+                    { name: "彩棠xx眼影盘", url: "https://e.tb.cn/h.i1ijaJDdYr4qKGu?tk=sgnpUsx34IJ HU108 " },
+                    { name: "橘朵xx眼影盘", url: "https://e.tb.cn/h.i1ijqkpgNsXNOAV?tk=Dcx9Usxeuzt MF278 " }
+                ]
+            },
+            food: {
+                name: "食品类",
+                subcategories: [
+                    { name: "豪士xxx", url: "https://e.tb.cn/h.iY6HH52QB4MTmlT?tk=a8p3UsxSq3G HU071" },
+                    { name: "xx酸辣粉", url: "https://e.tb.cn/h.iY6Hea99iGlSpOV?tk=2f6GUsxitcJ CZ356 " },
+                    { name: "xx大米面粉", url: "https://e.tb.cn/h.i1iLChp7nXukhJr?tk=HAfLUsxRPK8 CZ225" },
+                    { name: "xx大米", url: "https://e.tb.cn/h.iYDwWKcOfggsY3X?tk=UsMeUsx8Yae MF168 " },
+                    { name: "xx麻辣香锅调味品", url: "https://e.tb.cn/h.icjaG2TKXQS1ByX?tk=xM5GUsxRzBW HU108" }
+                    { name: "关东煮xx", url: "https://e.tb.cn/h.iYDDHcyZaUcfPVx?tk=0PlbUsxj9nB HU591 " },
+                ]
+            },
+            daily: {
+                name: "生活用品类",
+                subcategories: [
+                    { name: "纸巾", url: "https://s.taobao.com/search?q=纸巾" },
+                    { name: "洗衣液", url: "https://s.taobao.com/search?q=洗衣液" },
+                    { name: "垃圾袋", url: "https://s.taobao.com/search?q=垃圾袋" }
+                ]
+            },
+            skincare: {
+                name: "护肤类",
+                subcategories: [
+                    { name: "面膜", url: "https://s.taobao.com/search?q=面膜" },
+                    { name: "精华液", url: "https://s.taobao.com/search?q=精华液" },
+                    { name: "面霜", url: "https://s.taobao.com/search?q=面霜" }
+                ]
+            },
+            snacks: {
+                name: "零食类",
+                subcategories: [
+                    { name: "坚果", url: "https://s.taobao.com/search?q=坚果" },
+                    { name: "膨化食品", url: "https://s.taobao.com/search?q=膨化食品" },
+                    { name: "糖果巧克力", url: "https://s.taobao.com/search?q=糖果巧克力" }
+                ]
+            }
+        };
+
+        // 点击一级分类
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const type = item.dataset.type;
+                const category = categories[type];
+                const subList = document.getElementById('subcategoryList');
+                
+                // 清空并渲染二级分类
+                subList.innerHTML = '';
+                category.subcategories.forEach(sub => {
+                    const subItem = document.createElement('div');
+                    subItem.className = 'subcategory-item';
+                    subItem.textContent = sub.name;
+                    subItem.dataset.url = sub.url;
+                    subList.appendChild(subItem);
+                });
+                
+                subList.style.display = 'grid';
+            });
+        });
+
+        // 点击二级分类，跳转到淘宝
+        document.getElementById('subcategoryList').addEventListener('click', (e) => {
+            if (e.target.classList.contains('subcategory-item')) {
+                const url = e.target.dataset.url;
+                window.open(url, '_blank'); // 在新标签页打开淘宝
+            }
+        });
+    </script>
+</body>
+</html>
